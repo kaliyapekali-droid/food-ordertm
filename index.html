@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Foodie | Online Food Order</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f7f7f7;
+    color:#222;
+}
+
+header{
+    background:white;
+    padding:18px 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow:0 3px 15px rgba(0,0,0,.08);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:800;
+}
+
+.logo span{
+    color:#e63946;
+}
+
+nav{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    text-decoration:none;
+    color:#333;
+    font-weight:bold;
+    padding:10px 13px;
+}
+
+.cart-btn{
+    background:#e63946;
+    color:white !important;
+    border-radius:10px;
+}
+
+.cart-count{
+    background:white;
+    color:#e63946;
+    padding:2px 7px;
+    border-radius:20px;
+    margin-left:4px;
+    font-size:12px;
+}
+
+.hero{
+    padding:70px 7%;
+    background:linear-gradient(135deg,#fff1ed,#fff);
+    text-align:center;
+}
+
+.hero h1{
+    font-size:45px;
+    margin-bottom:12px;
+}
+
+.hero h1 span{
+    color:#e63946;
+}
+
+.hero p{
+    color:#777;
+    font-size:17px;
+    margin-bottom:25px;
+}
+
+.hero-btn{
+    display:inline-block;
+    background:#e63946;
+    color:white;
+    padding:13px 22px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.section{
+    max-width:1200px;
+    margin:40px auto;
+    padding:0 20px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:28px;
+}
+
+.section-title h2{
+    font-size:30px;
+    margin-bottom:7px;
+}
+
+.section-title p{
+    color:#777;
+}
+
+.food-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.food-card{
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 6px 25px rgba(0,0,0,.07);
+    transition:.2s;
+}
+
+.food-card:hover{
+    transform:translateY(-5px);
+}
+
+.food-image{
+    height:190px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:75px;
+    background:#fff1ed;
+}
+
+.food-info{
+    padding:18px;
+}
+
+.food-info h3{
+    font-size:19px;
+    margin-bottom:7px;
+}
+
+.food-info p{
+    color:#777;
+    font-size:13px;
+    line-height:1.5;
+    min-height:39px;
+}
+
+.food-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-top:15px;
+}
+
+.price{
+    font-size:19px;
+    font-weight:800;
+}
+
+.add-btn{
+    border:none;
+    background:#e63946;
+    color:white;
+    padding:10px 13px;
+    border-radius:9px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.add-btn:hover{
+    background:#c92f3b;
+}
+
+.toast{
+    position:fixed;
+    left:50%;
+    bottom:25px;
+    transform:translateX(-50%);
+    background:#222;
+    color:white;
+    padding:13px 20px;
+    border-radius:10px;
+    display:none;
+    z-index:999;
+}
+
+.toast.show{
+    display:block;
+}
+
+footer{
+    margin-top:50px;
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:30px 20px;
+}
+
+footer p{
+    color:#bbb;
+    margin-top:7px;
+    font-size:13px;
+}
+
+@media(max-width:1000px){
+
+    .food-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:650px){
+
+    header{
+        flex-direction:column;
+        gap:12px;
+    }
+
+    nav{
+        justify-content:center;
+    }
+
+    .hero h1{
+        font-size:34px;
+    }
+
+    .food-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        🍔 <span>Foodie</span>
+    </div>
+
+    <nav>
+
+        <a href="index.html">
+            🏠 Home
+        </a>
+
+        <a href="track-order.html">
+            📦 Track
+        </a>
+
+        <a href="cart.html"
+           class="cart-btn">
+
+            🛒 Cart
+
+            <span id="cartCount"
+                  class="cart-count">
+                0
+            </span>
+
+        </a>
+
+    </nav>
+
+</header>
+
+
+<section class="hero">
+
+    <h1>
+        Delicious Food,
+        <span>Delivered</span>
+    </h1>
+
+    <p>
+        Order your favourite food
+        quickly and easily.
+    </p>
+
+    <a href="#foods"
+       class="hero-btn">
+        🍕 Order Now
+    </a>
+
+</section>
+
+
+<section class="section"
+         id="foods">
+
+    <div class="section-title">
+
+        <h2>
+            🍴 Popular Foods
+        </h2>
+
+        <p>
+            Choose your favourite food
+            and add it to your cart.
+        </p>
+
+    </div>
+
+
+    <div class="food-grid">
+
+
+        <!-- FOOD 1 -->
+
+        <div class="food-card">
+
+            <div class="food-image">
+                🍛
+            </div>
+
+            <div class="food-info">
+
+                <h3>
+                    Chicken Biriyani
+                </h3>
+
+                <p>
+                    Delicious chicken
+                    biriyani with rich
+                    spices and flavour.
+                </p>
+
+                <div class="food-bottom">
+
+                    <span class="price">
+                        ₹180
+                    </span>
+
+                    <button
+                        class="add-btn"
+                        onclick="addToCart(
+                            'Chicken Biriyani',
+                            180,
+                            '🍛'
+                        )">
+
+                        🛒 Add
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOD 2 -->
+
+        <div class="food-card">
+
+            <div class="food-image">
+                🍕
+            </div>
+
+            <div class="food-info">
+
+                <h3>
+                    Chicken Pizza
+                </h3>
+
+                <p>
+                    Hot and cheesy pizza
+                    loaded with chicken.
+                </p>
+
+                <div class="food-bottom">
+
+                    <span class="price">
+                        ₹220
+                    </span>
+
+                    <button
+                        class="add-btn"
+                        onclick="addToCart(
+                            'Chicken Pizza',
+                            220,
+                            '🍕'
+                        )">
+
+                        🛒 Add
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOD 3 -->
+
+        <div class="food-card">
+
+            <div class="food-image">
+                🍔
+            </div>
+
+            <div class="food-info">
+
+                <h3>
+                    Chicken Burger
+                </h3>
+
+                <p>
+                    Crispy chicken burger
+                    with fresh vegetables.
+                </p>
+
+                <div class="food-bottom">
+
+                    <span class="price">
+                        ₹150
+                    </span>
+
+                    <button
+                        class="add-btn"
+                        onclick="addToCart(
+                            'Chicken Burger',
+                            150,
+                            '🍔'
+                        )">
+
+                        🛒 Add
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOD 4 -->
+
+        <div class="food-card">
+
+            <div class="food-image">
+                🍜
+            </div>
+
+            <div class="food-info">
+
+                <h3>
+                    Chicken Noodles
+                </h3>
+
+                <p>
+                    Tasty noodles with
+                    chicken and vegetables.
+                </p>
+
+                <div class="food-bottom">
+
+                    <span class="price">
+                        ₹130
+                    </span>
+
+                    <button
+                        class="add-btn"
+                        onclick="addToCart(
+                            'Chicken Noodles',
+                            130,
+                            '🍜'
+                        )">
+
+                        🛒 Add
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOD 5 -->
+
+        <div class="food-card">
+
+            <div class="food-image">
+                🍗
+            </div>
+
+            <div class="food-info">
+
+                <h3>
+                    Chicken 65
+                </h3>
+
+                <p>
+                    Crispy spicy chicken
+                    starter.
+                </p>
+
+                <div class="food-bottom">
+
+                    <span class="price">
+                        ₹160
+                    </span>
+
+                    <button
+                        class="add-btn"
+                        onclick="addToCart(
+                            'Chicken 65',
+                            160,
+                            '🍗'
+                        )">
+
+                        🛒 Add
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOD 6 -->
+
+        <div class="food-card">
+
+            <div class="food-image">
+                🍝
+            </div>
+
+            <div class="food-info">
+
+                <h3>
+                    Chicken Pasta
+                </h3>
+
+                <p>
+                    Creamy pasta with
+                    delicious chicken.
+                </p>
+
+                <div class="food-bottom">
+
+                    <span class="price">
+                        ₹170
+                    </span>
+
+                    <button
+                        class="add-btn"
+                        onclick="addToCart(
+                            'Chicken Pasta',
+                            170,
+                            '🍝'
+                        )">
+
+                        🛒 Add
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOD 7 -->
+
+        <div class="food-card">
+
+            <div class="food-image">
+                🍟
+            </div>
+
+            <div class="food-info">
+
+                <h3>
+                    French Fries
+                </h3>
+
+                <p>
+                    Crispy golden fries
+                    with tasty seasoning.
+                </p>
+
+                <div class="food-bottom">
+
+                    <span class="price">
+                        ₹90
+                    </span>
+
+                    <button
+                        class="add-btn"
+                        onclick="addToCart(
+                            'French Fries',
+                            90,
+                            '🍟'
+                        )">
+
+                        🛒 Add
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOD 8 -->
+
+        <div class="food-card">
+
+            <div class="food-image">
+                🥤
+            </div>
+
+            <div class="food-info">
+
+                <h3>
+                    Cold Drink
+                </h3>
+
+                <p>
+                    Refreshing chilled
+                    soft drink.
+                </p>
+
+                <div class="food-bottom">
+
+                    <span class="price">
+                        ₹60
+                    </span>
+
+                    <button
+                        class="add-btn"
+                        onclick="addToCart(
+                            'Cold Drink',
+                            60,
+                            '🥤'
+                        )">
+
+                        🛒 Add
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<div id="toast"
+     class="toast">
+    Added to cart!
+</div>
+
+
+<footer>
+
+    <h3>
+        🍔 Foodie
+    </h3>
+
+    <p>
+        Delicious food delivered
+        to your doorstep.
+    </p>
+
+</footer>
+
+
+<script>
+
+/* =========================
+   GET CART
+========================= */
+
+function getCart(){
+
+    try{
+
+        const data =
+            localStorage.getItem("cart");
+
+        if(!data){
+            return [];
+        }
+
+        const cart =
+            JSON.parse(data);
+
+        return Array.isArray(cart)
+            ? cart
+            : [];
+
+    }
+    catch(error){
+
+        return [];
+
+    }
+
+}
+
+
+/* =========================
+   SAVE CART
+========================= */
+
+function saveCart(cart){
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+}
+
+
+/* =========================
+   ADD TO CART
+========================= */
+
+function addToCart(name,price,image){
+
+    const cart =
+        getCart();
+
+
+    const existing =
+        cart.find(function(item){
+
+            return item.name === name;
+
+        });
+
+
+    if(existing){
+
+        existing.quantity =
+            (Number(existing.quantity) || 1) + 1;
+
+    }
+    else{
+
+        cart.push({
+
+            name:name,
+
+            price:Number(price) || 0,
+
+            image:image || "",
+
+            quantity:1
+
+        });
+
+    }
+
+
+    saveCart(cart);
+
+    updateCartCount();
+
+    showToast(
+        name + " added to cart!"
+    );
+
+}
+
+
+/* =========================
+   CART COUNT
+========================= */
+
+function updateCartCount(){
+
+    const cart =
+        getCart();
+
+
+    let count = 0;
+
+
+    cart.forEach(function(item){
+
+        count +=
+            Number(item.quantity) || 0;
+
+    });
+
+
+    const countElement =
+        document.getElementById(
+            "cartCount"
+        );
+
+
+    if(countElement){
+
+        countElement.innerText =
+            count;
+
+    }
+
+}
+
+
+/* =========================
+   TOAST
+========================= */
+
+function showToast(message){
+
+    const toast =
+        document.getElementById("toast");
+
+
+    toast.innerText =
+        message;
+
+
+    toast.classList.add("show");
+
+
+    setTimeout(function(){
+
+        toast.classList.remove("show");
+
+    },1500);
+
+}
+
+
+/* =========================
+   PAGE LOAD
+========================= */
+
+updateCartCount();
+
+</script>
+
+
+</body>
+
+</html>

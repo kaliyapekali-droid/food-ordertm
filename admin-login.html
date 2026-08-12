@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Foodie | Owner Login</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:linear-gradient(135deg,#fff3ef,#f3f6ff);
+}
+
+.login-card{
+    width:100%;
+    max-width:430px;
+    background:white;
+    padding:35px;
+    border-radius:24px;
+    box-shadow:0 15px 45px rgba(0,0,0,.10);
+    text-align:center;
+}
+
+.logo{
+    font-size:45px;
+    margin-bottom:10px;
+}
+
+h1{
+    font-size:28px;
+    margin-bottom:8px;
+}
+
+.subtitle{
+    color:#777;
+    font-size:14px;
+    margin-bottom:28px;
+}
+
+.form-group{
+    text-align:left;
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:7px;
+}
+
+.form-group input{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    outline:none;
+    font-size:14px;
+}
+
+.form-group input:focus{
+    border-color:#e63946;
+}
+
+.login-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:11px;
+    background:linear-gradient(135deg,#e63946,#ff665b);
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.error{
+    display:none;
+    background:#fff0f0;
+    color:#d62828;
+    padding:11px;
+    border-radius:9px;
+    margin-bottom:15px;
+    font-size:13px;
+    text-align:left;
+}
+
+.back{
+    display:block;
+    margin-top:20px;
+    color:#e63946;
+    text-decoration:none;
+    font-weight:bold;
+    font-size:14px;
+}
+
+.demo{
+    margin-top:22px;
+    padding:13px;
+    background:#f8f8f8;
+    border-radius:10px;
+    color:#666;
+    font-size:12px;
+    line-height:1.6;
+}
+
+@media(max-width:450px){
+
+    .login-card{
+        padding:28px 20px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="login-card">
+
+
+    <div class="logo">
+        👨‍💼
+    </div>
+
+
+    <h1>
+        Owner Login
+    </h1>
+
+
+    <p class="subtitle">
+        Login to manage Foodie orders
+    </p>
+
+
+    <div
+        class="error"
+        id="error"
+    >
+        ⚠️ Invalid username or password.
+    </div>
+
+
+    <form id="loginForm">
+
+
+        <div class="form-group">
+
+            <label>
+                Username
+            </label>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter username"
+                autocomplete="username"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Password
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter password"
+                autocomplete="current-password"
+                required
+            >
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="login-btn"
+        >
+            🔐 Login
+        </button>
+
+
+    </form>
+
+
+    <a
+        href="index.html"
+        class="back"
+    >
+        ← Back to Website
+    </a>
+
+
+    <div class="demo">
+
+        <strong>Demo Login</strong><br>
+
+        Username: <b>admin</b><br>
+
+        Password: <b>foodie123</b>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+document
+.getElementById("loginForm")
+.addEventListener(
+    "submit",
+    function(event){
+
+        event.preventDefault();
+
+
+        const username =
+            document
+            .getElementById("username")
+            .value
+            .trim();
+
+
+        const password =
+            document
+            .getElementById("password")
+            .value;
+
+
+        const error =
+            document.getElementById(
+                "error"
+            );
+
+
+        if(
+            username === "admin" &&
+            password === "foodie123"
+        ){
+
+            localStorage.setItem(
+                "adminLoggedIn",
+                "true"
+            );
+
+
+            window.location.href =
+                "admin.html";
+
+        }
+        else{
+
+            error.style.display =
+                "block";
+
+
+            document.getElementById(
+                "password"
+            ).value = "";
+
+        }
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

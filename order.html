@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Foodie | Place Order</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f7f7f7;
+    color:#222;
+}
+
+header{
+    background:white;
+    padding:18px 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow:0 3px 15px rgba(0,0,0,.08);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:800;
+}
+
+.logo span{
+    color:#e63946;
+}
+
+header a{
+    text-decoration:none;
+    color:#e63946;
+    font-weight:bold;
+}
+
+.container{
+    max-width:950px;
+    margin:40px auto;
+    padding:0 20px;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.title h1{
+    font-size:32px;
+    margin-bottom:8px;
+}
+
+.title p{
+    color:#777;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 8px 30px rgba(0,0,0,.07);
+}
+
+.card h2{
+    margin-bottom:20px;
+}
+
+.form-group{
+    margin-bottom:16px;
+}
+
+.form-group label{
+    display:block;
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:7px;
+}
+
+.form-group input,
+.form-group textarea{
+    width:100%;
+    padding:13px;
+    border:1px solid #ddd;
+    border-radius:9px;
+    outline:none;
+    font-size:14px;
+}
+
+.form-group textarea{
+    min-height:100px;
+    resize:vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus{
+    border-color:#e63946;
+}
+
+.payment{
+    margin-top:20px;
+}
+
+.payment h3{
+    margin-bottom:12px;
+}
+
+.payment-option{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:12px;
+    border:1px solid #eee;
+    border-radius:9px;
+    margin-bottom:8px;
+    cursor:pointer;
+}
+
+.payment-option input{
+    accent-color:#e63946;
+}
+
+.order-item{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    padding:12px 0;
+    border-bottom:1px solid #eee;
+    font-size:14px;
+}
+
+.order-total{
+    display:flex;
+    justify-content:space-between;
+    margin-top:20px;
+    padding-top:15px;
+    border-top:2px solid #ddd;
+    font-size:22px;
+    font-weight:800;
+}
+
+.place-btn{
+    width:100%;
+    margin-top:22px;
+    border:none;
+    background:#e63946;
+    color:white;
+    padding:15px;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.place-btn:hover{
+    background:#c92f3b;
+}
+
+.empty{
+    text-align:center;
+    padding:40px 15px;
+    color:#777;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-top:20px;
+    background:#222;
+    color:white;
+    text-decoration:none;
+    padding:11px 17px;
+    border-radius:9px;
+    font-weight:bold;
+}
+
+@media(max-width:700px){
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        🍔 <span>Foodie</span>
+    </div>
+
+    <a href="cart.html">
+        🛒 Back to Cart
+    </a>
+
+</header>
+
+
+<main class="container">
+
+
+    <div class="title">
+
+        <h1>
+            📦 Place Your Order
+        </h1>
+
+        <p>
+            Enter your delivery details
+        </p>
+
+    </div>
+
+
+    <div class="grid">
+
+
+        <!-- CUSTOMER DETAILS -->
+
+        <div class="card">
+
+            <h2>
+                👤 Delivery Details
+            </h2>
+
+
+            <div class="form-group">
+
+                <label>
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Enter your name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Phone Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Enter phone number"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Address
+                </label>
+
+                <textarea
+                    id="address"
+                    placeholder="Enter delivery address"
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    City
+                </label>
+
+                <input
+                    type="text"
+                    id="city"
+                    placeholder="Enter city"
+                >
+
+            </div>
+
+
+            <div class="payment">
+
+                <h3>
+                    💳 Payment Method
+                </h3>
+
+
+                <label class="payment-option">
+
+                    <input
+                        type="radio"
+                        name="payment"
+                        value="Cash on Delivery"
+                        checked
+                    >
+
+                    💵 Cash on Delivery
+
+                </label>
+
+
+                <label class="payment-option">
+
+                    <input
+                        type="radio"
+                        name="payment"
+                        value="UPI"
+                    >
+
+                    📱 UPI
+
+                </label>
+
+
+                <label class="payment-option">
+
+                    <input
+                        type="radio"
+                        name="payment"
+                        value="Card"
+                    >
+
+                    💳 Card
+
+                </label>
+
+            </div>
+
+        </div>
+
+
+        <!-- ORDER SUMMARY -->
+
+        <div class="card">
+
+            <h2>
+                🛒 Order Summary
+            </h2>
+
+
+            <div id="orderItems"></div>
+
+
+            <div class="order-total">
+
+                <span>
+                    Total
+                </span>
+
+                <span id="orderTotal">
+                    ₹0
+                </span>
+
+            </div>
+
+
+            <button
+                class="place-btn"
+                onclick="placeOrder()"
+            >
+                ✅ Place Order
+            </button>
+
+
+            <div style="text-align:center;">
+
+                <a
+                    href="cart.html"
+                    class="back-btn"
+                >
+                    ← Back to Cart
+                </a>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+</main>
+
+
+<script>
+
+
+/* =========================
+   GET CART
+========================= */
+
+function getCart(){
+
+    try{
+
+        return JSON.parse(
+            localStorage.getItem("cart")
+        ) || [];
+
+    }
+    catch(error){
+
+        return [];
+
+    }
+
+}
+
+
+/* =========================
+   MONEY
+========================= */
+
+function money(value){
+
+    return "₹" +
+        (Number(value) || 0);
+
+}
+
+
+/* =========================
+   CART TOTAL
+========================= */
+
+function getCartTotal(){
+
+    const cart =
+        getCart();
+
+    let total = 0;
+
+
+    cart.forEach(function(item){
+
+        total +=
+            (Number(item.price) || 0) *
+            (Number(item.quantity) || 1);
+
+    });
+
+
+    return total;
+
+}
+
+
+/* =========================
+   LOAD ORDER ITEMS
+========================= */
+
+function loadOrderItems(){
+
+    const cart =
+        getCart();
+
+
+    const container =
+        document.getElementById(
+            "orderItems"
+        );
+
+
+    const total =
+        document.getElementById(
+            "orderTotal"
+        );
+
+
+    if(cart.length === 0){
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                <h3>
+                    🛒 Cart is Empty
+                </h3>
+
+                <p>
+                    Please add food before
+                    placing an order.
+                </p>
+
+                <a
+                    href="index.html"
+                    class="back-btn"
+                >
+                    🍴 Add Food
+                </a>
+
+            </div>
+
+        `;
+
+        total.innerText =
+            "₹0";
+
+        return;
+
+    }
+
+
+    container.innerHTML = "";
+
+
+    cart.forEach(function(item){
+
+        const quantity =
+            Number(item.quantity) || 1;
+
+        const price =
+            Number(item.price) || 0;
+
+
+        container.innerHTML += `
+
+            <div class="order-item">
+
+                <span>
+
+                    ${item.image || "🍴"}
+                    ${item.name || "Food"}
+                    × ${quantity}
+
+                </span>
+
+                <strong>
+
+                    ${money(
+                        price * quantity
+                    )}
+
+                </strong>
+
+            </div>
+
+        `;
+
+    });
+
+
+    total.innerText =
+        money(
+            getCartTotal()
+        );
+
+}
+
+
+/* =========================
+   GENERATE ORDER ID
+========================= */
+
+function generateOrderId(){
+
+    return "FD" +
+        Date.now()
+            .toString()
+            .slice(-8);
+
+}
+
+
+/* =========================
+   PLACE ORDER
+========================= */
+
+function placeOrder(){
+
+    const cart =
+        getCart();
+
+
+    if(cart.length === 0){
+
+        alert(
+            "Your cart is empty!"
+        );
+
+        return;
+
+    }
+
+
+    const name =
+        document
+            .getElementById(
+                "customerName"
+            )
+            .value
+            .trim();
+
+
+    const phone =
+        document
+            .getElementById(
+                "phone"
+            )
+            .value
+            .trim();
+
+
+    const address =
+        document
+            .getElementById(
+                "address"
+            )
+            .value
+            .trim();
+
+
+    const city =
+        document
+            .getElementById(
+                "city"
+            )
+            .value
+            .trim();
+
+
+    const paymentElement =
+        document.querySelector(
+            'input[name="payment"]:checked'
+        );
+
+
+    const payment =
+        paymentElement
+            ? paymentElement.value
+            : "Cash on Delivery";
+
+
+    if(
+        !name ||
+        !phone ||
+        !address
+    ){
+
+        alert(
+            "Please fill Name, Phone and Address."
+        );
+
+        return;
+
+    }
+
+
+    const order = {
+
+        orderId:
+            generateOrderId(),
+
+        customerName:
+            name,
+
+        phone:
+            phone,
+
+        address:
+            address,
+
+        city:
+            city,
+
+        payment:
+            payment,
+
+        items:
+            cart,
+
+        total:
+            getCartTotal(),
+
+        status:
+            "Confirmed",
+
+        date:
+            new Date()
+                .toLocaleString()
+
+    };
+
+
+    let orders = [];
+
+
+    try{
+
+        orders =
+            JSON.parse(
+                localStorage.getItem(
+                    "orders"
+                )
+            ) || [];
+
+    }
+    catch(error){
+
+        orders = [];
+
+    }
+
+
+    orders.push(order);
+
+
+    localStorage.setItem(
+        "orders",
+        JSON.stringify(orders)
+    );
+
+
+    localStorage.setItem(
+        "lastOrder",
+        JSON.stringify(order)
+    );
+
+
+    localStorage.removeItem(
+        "cart"
+    );
+
+
+    window.location.href =
+        "success.html";
+
+}
+
+
+/* =========================
+   START
+========================= */
+
+loadOrderItems();
+
+</script>
+
+
+</body>
+
+</html>

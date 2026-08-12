@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Foodie | Order Success</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fff3ef, #f3f6ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 520px;
+            background: white;
+            padding: 35px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 12px 40px rgba(0,0,0,.09);
+        }
+
+        .success-icon {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #198754;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            color: #198754;
+        }
+
+        .message {
+            color: #777;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .order-box {
+            background: #f8f8f8;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .row:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            color: #777;
+        }
+
+        .value {
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .order-id {
+            color: #e63946;
+            font-size: 18px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 13px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .home-btn {
+            background: #e63946;
+            color: white;
+        }
+
+        .track-btn {
+            background: #222;
+            color: white;
+        }
+
+        @media(max-width:500px) {
+
+            .card {
+                padding: 25px 18px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="card">
+
+    <div class="success-icon">
+        ✓
+    </div>
+
+    <h1>
+        Order Placed!
+    </h1>
+
+    <p class="message">
+        🎉 Your food order has been
+        placed successfully.
+    </p>
+
+
+    <div class="order-box">
+
+        <div class="row">
+
+            <span class="label">
+                Order ID
+            </span>
+
+            <span
+                class="value order-id"
+                id="orderId"
+            >
+                -
+            </span>
+
+        </div>
+
+
+        <div class="row">
+
+            <span class="label">
+                Customer
+            </span>
+
+            <span
+                class="value"
+                id="customerName"
+            >
+                -
+            </span>
+
+        </div>
+
+
+        <div class="row">
+
+            <span class="label">
+                Payment
+            </span>
+
+            <span
+                class="value"
+                id="payment"
+            >
+                -
+            </span>
+
+        </div>
+
+
+        <div class="row">
+
+            <span class="label">
+                Status
+            </span>
+
+            <span
+                class="value"
+                id="status"
+            >
+                Confirmed
+            </span>
+
+        </div>
+
+
+        <div class="row">
+
+            <span class="label">
+                Total
+            </span>
+
+            <span
+                class="value"
+                id="total"
+            >
+                ₹0
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="buttons">
+
+        <a
+            href="index.html"
+            class="btn home-btn"
+        >
+            🏠 Home
+        </a>
+
+        <a
+            href="track-order.html"
+            class="btn track-btn"
+        >
+            📦 Track Order
+        </a>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function money(value) {
+
+    return "₹" +
+        (Number(value) || 0);
+
+}
+
+
+function loadSuccessOrder() {
+
+    const saved =
+        localStorage.getItem(
+            "lastOrder"
+        );
+
+
+    if (!saved) {
+
+        document.getElementById(
+            "orderId"
+        ).innerText = "No order";
+
+        return;
+
+    }
+
+
+    let order;
+
+
+    try {
+
+        order =
+            JSON.parse(saved);
+
+    }
+
+    catch(error) {
+
+        document.getElementById(
+            "orderId"
+        ).innerText = "Invalid order";
+
+        return;
+
+    }
+
+
+    document.getElementById(
+        "orderId"
+    ).innerText =
+        order.orderId || "-";
+
+
+    document.getElementById(
+        "customerName"
+    ).innerText =
+        order.customerName || "-";
+
+
+    document.getElementById(
+        "payment"
+    ).innerText =
+        order.payment || "-";
+
+
+    document.getElementById(
+        "status"
+    ).innerText =
+        order.status || "Confirmed";
+
+
+    document.getElementById(
+        "total"
+    ).innerText =
+        money(order.total);
+
+}
+
+
+loadSuccessOrder();
+
+</script>
+
+
+</body>
+
+</html>

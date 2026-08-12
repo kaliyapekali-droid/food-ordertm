@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Foodie | Owner Login</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fff4f1,
+                    #f5f7ff
+                );
+        }
+
+        .login-card {
+            width: 90%;
+            max-width: 430px;
+
+            background: white;
+
+            padding: 35px;
+
+            border-radius: 25px;
+
+            box-shadow:
+                0 20px 60px
+                rgba(0,0,0,.10);
+
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 50px;
+
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 30px;
+
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            text-align: left;
+
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            margin-bottom: 7px;
+        }
+
+        input {
+            width: 100%;
+
+            padding: 14px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 10px;
+
+            font-size: 15px;
+
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #e63946;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(230,57,70,.08);
+        }
+
+        button {
+            width: 100%;
+
+            border: none;
+
+            padding: 15px;
+
+            margin-top: 5px;
+
+            border-radius: 11px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #e63946,
+                    #ff6b5f
+                );
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        .back {
+            display: inline-block;
+
+            margin-top: 20px;
+
+            color: #e63946;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            font-weight: bold;
+        }
+
+        .error {
+            display: none;
+
+            margin-top: 15px;
+
+            padding: 10px;
+
+            background: #fff0f0;
+
+            color: #d62828;
+
+            border-radius: 8px;
+
+            font-size: 13px;
+        }
+
+        .hint {
+            margin-top: 18px;
+
+            color: #999;
+
+            font-size: 11px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="login-card">
+
+
+        <div class="logo">
+            🍔
+        </div>
+
+
+        <h1>
+            Owner Login
+        </h1>
+
+
+        <p class="subtitle">
+            Login to manage Foodie orders
+        </p>
+
+
+
+        <form id="loginForm">
+
+
+            <div class="form-group">
+
+                <label for="ownerName">
+                    Owner Name
+                </label>
+
+                <input
+                    type="text"
+                    id="ownerName"
+                    placeholder="Enter owner name"
+                    required
+                >
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label for="ownerNumber">
+                    Owner Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="ownerNumber"
+                    placeholder="Enter 10-digit number"
+                    maxlength="10"
+                    inputmode="numeric"
+                    required
+                >
+
+            </div>
+
+
+
+            <button type="submit">
+                🔐 Login to Dashboard
+            </button>
+
+
+            <div
+                class="error"
+                id="error"
+            >
+                Please enter valid details.
+            </div>
+
+
+        </form>
+
+
+
+        <a
+            href="index.html"
+            class="back"
+        >
+            ← Back to Website
+        </a>
+
+
+        <p class="hint">
+            Owner details are saved only in
+            this browser.
+        </p>
+
+
+    </div>
+
+
+
+    <script>
+
+
+        document.getElementById(
+            "loginForm"
+        ).addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+
+                const name =
+                    document.getElementById(
+                        "ownerName"
+                    ).value.trim();
+
+
+                const number =
+                    document.getElementById(
+                        "ownerNumber"
+                    ).value.trim();
+
+
+                const error =
+                    document.getElementById(
+                        "error"
+                    );
+
+
+                if (
+                    name === "" ||
+                    !/^[0-9]{10}$/.test(number)
+                ) {
+
+                    error.style.display =
+                        "block";
+
+                    return;
+
+                }
+
+
+                localStorage.setItem(
+                    "ownerName",
+                    name
+                );
+
+
+                localStorage.setItem(
+                    "ownerNumber",
+                    number
+                );
+
+
+                window.location.href =
+                    "admin.html";
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>

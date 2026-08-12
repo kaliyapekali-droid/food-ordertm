@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Foodie | Owner Dashboard</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f7fb;
+    color:#222;
+}
+
+header{
+    background:#222;
+    color:white;
+    padding:18px 6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:800;
+}
+
+.logo span{
+    color:#ff665b;
+}
+
+.header-buttons{
+    display:flex;
+    gap:10px;
+}
+
+.home-btn,
+.logout-btn{
+    border:none;
+    color:white;
+    padding:10px 15px;
+    border-radius:9px;
+    font-weight:bold;
+    cursor:pointer;
+    text-decoration:none;
+}
+
+.home-btn{
+    background:#e63946;
+}
+
+.logout-btn{
+    background:#555;
+}
+
+.container{
+    max-width:1200px;
+    margin:35px auto;
+    padding:0 20px;
+}
+
+.heading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.heading h1{
+    font-size:30px;
+}
+
+.heading p{
+    color:#777;
+    margin-top:5px;
+    font-size:14px;
+}
+
+.refresh{
+    border:none;
+    background:#e63946;
+    color:white;
+    padding:11px 15px;
+    border-radius:9px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.stat{
+    background:white;
+    padding:22px;
+    border-radius:17px;
+    box-shadow:0 7px 25px rgba(0,0,0,.06);
+}
+
+.stat-icon{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.stat-label{
+    color:#888;
+    font-size:13px;
+    margin-bottom:5px;
+}
+
+.stat-value{
+    font-size:25px;
+    font-weight:800;
+}
+
+.orders-card{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 7px 25px rgba(0,0,0,.06);
+}
+
+.orders-card h2{
+    margin-bottom:20px;
+}
+
+.order{
+    border:1px solid #eee;
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:15px;
+}
+
+.order-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:15px;
+}
+
+.order-id{
+    font-size:18px;
+    font-weight:800;
+    color:#e63946;
+}
+
+.date{
+    color:#888;
+    font-size:12px;
+    margin-top:5px;
+}
+
+.customer{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+    background:#fafafa;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:15px;
+}
+
+.detail{
+    font-size:13px;
+    line-height:1.5;
+}
+
+.detail strong{
+    display:block;
+    color:#555;
+    margin-bottom:3px;
+}
+
+.items{
+    padding:10px 0;
+    border-top:1px solid #eee;
+    border-bottom:1px solid #eee;
+    margin-bottom:15px;
+}
+
+.item{
+    display:flex;
+    justify-content:space-between;
+    padding:7px 0;
+    font-size:14px;
+}
+
+.order-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+}
+
+.total{
+    font-size:20px;
+    font-weight:800;
+}
+
+.status-area{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.status-area select{
+    padding:10px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    outline:none;
+    cursor:pointer;
+}
+
+.update-btn,
+.delete-btn{
+    border:none;
+    padding:10px 13px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.update-btn{
+    background:#198754;
+    color:white;
+}
+
+.delete-btn{
+    background:#fff0f0;
+    color:#e63946;
+}
+
+.empty{
+    text-align:center;
+    padding:55px 20px;
+    color:#777;
+}
+
+.empty-icon{
+    font-size:60px;
+    margin-bottom:15px;
+}
+
+.toast{
+    position:fixed;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%) translateY(20px);
+    background:#222;
+    color:white;
+    padding:13px 20px;
+    border-radius:10px;
+    opacity:0;
+    pointer-events:none;
+    transition:.3s;
+    z-index:1000;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+
+@media(max-width:900px){
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:650px){
+
+    header{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .header-buttons{
+        width:100%;
+    }
+
+    .header-buttons a,
+    .header-buttons button{
+        flex:1;
+        text-align:center;
+    }
+
+    .heading{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .customer{
+        grid-template-columns:1fr;
+    }
+
+    .order-bottom{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .status-area{
+        flex-wrap:wrap;
+    }
+
+    .status-area select{
+        flex:1;
+    }
+
+}
+
+@media(max-width:450px){
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .orders-card{
+        padding:17px;
+    }
+
+    .order{
+        padding:15px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        🍔 <span>Foodie</span> — Owner
+    </div>
+
+    <div class="header-buttons">
+
+        <a
+            href="index.html"
+            class="home-btn"
+        >
+            🏠 Website
+        </a>
+
+        <button
+            class="logout-btn"
+            onclick="logoutAdmin()"
+        >
+            🚪 Logout
+        </button>
+
+    </div>
+
+</header>
+
+
+<main class="container">
+
+
+    <div class="heading">
+
+        <div>
+
+            <h1>
+                👨‍💼 Owner Dashboard
+            </h1>
+
+            <p>
+                Manage customer orders
+                and delivery status
+            </p>
+
+        </div>
+
+
+        <button
+            class="refresh"
+            onclick="loadOrders()"
+        >
+            🔄 Refresh
+        </button>
+
+    </div>
+
+
+    <div class="stats">
+
+
+        <div class="stat">
+
+            <div class="stat-icon">
+                📦
+            </div>
+
+            <div class="stat-label">
+                Total Orders
+            </div>
+
+            <div
+                class="stat-value"
+                id="totalOrders"
+            >
+                0
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">
+                💰
+            </div>
+
+            <div class="stat-label">
+                Total Sales
+            </div>
+
+            <div
+                class="stat-value"
+                id="totalSales"
+            >
+                ₹0
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">
+                👨‍🍳
+            </div>
+
+            <div class="stat-label">
+                Preparing
+            </div>
+
+            <div
+                class="stat-value"
+                id="preparingOrders"
+            >
+                0
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">
+                🛵
+            </div>
+
+            <div class="stat-label">
+                Out for Delivery
+            </div>
+
+            <div
+                class="stat-value"
+                id="deliveryOrders"
+            >
+                0
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="orders-card">
+
+        <h2>
+            📋 Customer Orders
+        </h2>
+
+        <div id="ordersList"></div>
+
+    </div>
+
+</main>
+
+
+<div
+    class="toast"
+    id="toast"
+>
+    Updated
+</div>
+
+
+<script>
+
+
+/* =========================
+   GET ORDERS
+========================= */
+
+function getOrders(){
+
+    try{
+
+        const data =
+            localStorage.getItem("orders");
+
+        if(!data){
+            return [];
+        }
+
+        const orders =
+            JSON.parse(data);
+
+        return Array.isArray(orders)
+            ? orders
+            : [];
+
+    }
+    catch(error){
+
+        return [];
+
+    }
+
+}
+
+
+/* =========================
+   SAVE ORDERS
+========================= */
+
+function saveOrders(orders){
+
+    localStorage.setItem(
+        "orders",
+        JSON.stringify(orders)
+    );
+
+}
+
+
+/* =========================
+   MONEY
+========================= */
+
+function money(value){
+
+    return "₹" +
+        (Number(value) || 0);
+
+}
+
+
+/* =========================
+   LOAD ORDERS
+========================= */
+
+function loadOrders(){
+
+    const orders =
+        getOrders();
+
+
+    const list =
+        document.getElementById(
+            "ordersList"
+        );
+
+
+    let sales = 0;
+    let preparing = 0;
+    let delivery = 0;
+
+
+    orders.forEach(function(order){
+
+        sales +=
+            Number(order.total) || 0;
+
+
+        if(order.status === "Preparing"){
+            preparing++;
+        }
+
+
+        if(order.status === "Delivery"){
+            delivery++;
+        }
+
+    });
+
+
+    document.getElementById(
+        "totalOrders"
+    ).innerText =
+        orders.length;
+
+
+    document.getElementById(
+        "totalSales"
+    ).innerText =
+        money(sales);
+
+
+    document.getElementById(
+        "preparingOrders"
+    ).innerText =
+        preparing;
+
+
+    document.getElementById(
+        "deliveryOrders"
+    ).innerText =
+        delivery;
+
+
+    if(orders.length === 0){
+
+        list.innerHTML = `
+
+            <div class="empty">
+
+                <div class="empty-icon">
+                    📭
+                </div>
+
+                <h3>
+                    No Orders Yet
+                </h3>
+
+                <p>
+                    Customer orders will
+                    appear here.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    list.innerHTML = "";
+
+
+    const sortedOrders =
+        [...orders].reverse();
+
+
+    sortedOrders.forEach(function(order){
+
+        const originalIndex =
+            orders.indexOf(order);
+
+
+        let itemsHTML = "";
+
+
+        if(Array.isArray(order.items)){
+
+            order.items.forEach(function(item){
+
+                const quantity =
+                    Number(item.quantity) || 1;
+
+                const price =
+                    Number(item.price) || 0;
+
+
+                itemsHTML += `
+
+                    <div class="item">
+
+                        <span>
+                            ${item.image || "🍴"}
+                            ${item.name || "Food"}
+                            × ${quantity}
+                        </span>
+
+                        <strong>
+                            ${money(
+                                price * quantity
+                            )}
+                        </strong>
+
+                    </div>
+
+                `;
+
+            });
+
+        }
+
+
+        list.innerHTML += `
+
+            <div class="order">
+
+                <div class="order-top">
+
+                    <div>
+
+                        <div class="order-id">
+                            #${order.orderId || "FD000000"}
+                        </div>
+
+                        <div class="date">
+                            ${order.date || "-"}
+                        </div>
+
+                    </div>
+
+                    <strong>
+                        ${order.payment || "-"}
+                    </strong>
+
+                </div>
+
+
+                <div class="customer">
+
+                    <div class="detail">
+
+                        <strong>
+                            👤 Customer
+                        </strong>
+
+                        ${order.customerName || "-"}
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <strong>
+                            📞 Phone
+                        </strong>
+
+                        ${order.phone || "-"}
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <strong>
+                            📍 Address
+                        </strong>
+
+                        ${order.address || "-"}
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <strong>
+                            🏙️ City
+                        </strong>
+
+                        ${order.city || "-"}
+
+                    </div>
+
+                </div>
+
+
+                <div class="items">
+
+                    ${
+                        itemsHTML ||
+                        "<p>No items</p>"
+                    }
+
+                </div>
+
+
+                <div class="order-bottom">
+
+                    <div class="total">
+
+                        Total:
+                        ${money(order.total)}
+
+                    </div>
+
+
+                    <div class="status-area">
+
+                        <select
+                            id="status-${originalIndex}"
+                        >
+
+                            <option
+                                value="Confirmed"
+                                ${
+                                    order.status === "Confirmed"
+                                    ? "selected"
+                                    : ""
+                                }
+                            >
+                                📝 Confirmed
+                            </option>
+
+
+                            <option
+                                value="Preparing"
+                                ${
+                                    order.status === "Preparing"
+                                    ? "selected"
+                                    : ""
+                                }
+                            >
+                                👨‍🍳 Preparing
+                            </option>
+
+
+                            <option
+                                value="Delivery"
+                                ${
+                                    order.status === "Delivery"
+                                    ? "selected"
+                                    : ""
+                                }
+                            >
+                                🛵 Delivery
+                            </option>
+
+
+                            <option
+                                value="Delivered"
+                                ${
+                                    order.status === "Delivered"
+                                    ? "selected"
+                                    : ""
+                                }
+                            >
+                                🎉 Delivered
+                            </option>
+
+                        </select>
+
+
+                        <button
+                            class="update-btn"
+                            onclick="updateStatus(${originalIndex})"
+                        >
+                            Update
+                        </button>
+
+
+                        <button
+                            class="delete-btn"
+                            onclick="deleteOrder(${originalIndex})"
+                        >
+                            🗑️ Delete
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+
+/* =========================
+   UPDATE STATUS
+========================= */
+
+function updateStatus(index){
+
+    const orders =
+        getOrders();
+
+
+    if(!orders[index]){
+        return;
+    }
+
+
+    const select =
+        document.getElementById(
+            "status-" + index
+        );
+
+
+    if(!select){
+        return;
+    }
+
+
+    orders[index].status =
+        select.value;
+
+
+    saveOrders(orders);
+
+
+    showToast(
+        "Order status updated!"
+    );
+
+
+    loadOrders();
+
+}
+
+
+/* =========================
+   DELETE ORDER
+========================= */
+
+function deleteOrder(index){
+
+    const orders =
+        getOrders();
+
+
+    if(!orders[index]){
+        return;
+    }
+
+
+    const confirmDelete =
+        confirm(
+            "Delete this order?"
+        );
+
+
+    if(!confirmDelete){
+        return;
+    }
+
+
+    orders.splice(
+        index,
+        1
+    );
+
+
+    saveOrders(orders);
+
+
+    showToast(
+        "Order deleted!"
+    );
+
+
+    loadOrders();
+
+}
+
+
+/* =========================
+   LOGOUT
+========================= */
+
+function logoutAdmin(){
+
+    localStorage.removeItem(
+        "adminLoggedIn"
+    );
+
+
+    window.location.href =
+        "admin-login.html";
+
+}
+
+
+/* =========================
+   TOAST
+========================= */
+
+function showToast(message){
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.innerText =
+        message;
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    setTimeout(function(){
+
+        toast.classList.remove(
+            "show"
+        );
+
+    },2000);
+
+}
+
+
+/* =========================
+   LOGIN PROTECTION
+========================= */
+
+if(
+    localStorage.getItem(
+        "adminLoggedIn"
+    ) !== "true"
+){
+
+    window.location.href =
+        "admin-login.html";
+
+}
+else{
+
+    loadOrders();
+
+}
+
+</script>
+
+
+</body>
+
+</html>
